@@ -5,6 +5,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+defaults:
+  run:
+    working-directory: games/insect-arena
 jobs:
   engine:
     runs-on: ubuntu-latest
