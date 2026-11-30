@@ -38,4 +38,4 @@ jobs:
         if: always()
         with:
           name: screenshots-${{ matrix.browser }}
-          path: shots
+          path: games/insect-arena/shots
