@@ -27,6 +27,12 @@ Accessible browser-based colouring PWA.
 ### [Aetheria: Hyperstrike — Web](https://github.com/brysonandtiff-ops/-Aetheria-Hyperstrike-Web)
 Browser game prototype.
 
+### [SWARMBORN](https://github.com/brysonandtiff-ops/SWARMBORN)
+Single-file insect-arena browser game: raise, evolve and splice bugs, then fight short turn-based battles. Works offline in 2D, with an optional three.js 3D arena.
+
+### [AETHERFALL: Realms Collide](https://github.com/brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE)
+Godot 4.7 + Blender game in pre-production: repository foundation, character canon and production pipeline. It isn't playable yet.
+
 
 ## Engineering approach
 
