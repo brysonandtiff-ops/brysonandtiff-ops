@@ -2,14 +2,21 @@
 
 A phone-first insect arena game built from the whiteboard designs. It's one self-contained file (`index.html`): no build step, no server. Open it in any browser to play. Progress saves in the browser.
 
-**3D terrarium:** fights take place inside a 3D glass terrarium on a wooden table, lit by an overhead lamp. The camera flies in from the room, and you can drag to look around. Bugs are 3D models generated from their body parts, so hybrids mix parts too. Bugs also spin on a 3D turntable on the Arena and bug detail screens. This uses three.js r128 (WebGL) from cdnjs. If WebGL or the CDN isn't available, the game falls back to the flat 2D art automatically.
+**3D terrarium:** fights take place inside a 3D glass terrarium on a wooden table, lit by an overhead lamp. Each biome has its own tank: Garden, Desert (Salt Flats), Cave, and an Aquarium used for Chaos mode. Bugs are modelled from real anatomy: segmented bodies, jointed legs that walk, compound eyes, scorpion tails and claws, spider hair, beetle wing-cases. A camera director cuts to close-ups for specials, wind-ups, ultimates and knockouts. The camera flies in from the room, and you can drag to look around. Bugs are 3D models generated from their body parts, so hybrids mix parts too. Bugs also spin on a 3D turntable on the Arena and bug detail screens. This uses three.js r128 (WebGL) from cdnjs. If WebGL or the CDN isn't available, the game falls back to the flat 2D art automatically.
 
 **Other name ideas:** Chitin Clash · Brood Arena · Splice & Sting · Exo Arena. To rename, change the `<title>` and the two `SWARM<b>BORN</b>` brand spots in `index.html`.
 
 ## How to play
 
 1. Pick a starter (Scorpion, Spider or Beetle) and win the 3-step tutorial fight.
-2. Each fight is turn-based: **Strike**, your bug's **Special** (recharges over 3 turns) or **Guard** (−60% damage, heals 8%). From turn 10 the arena shrinks, so fights stay short.
+2. Each fight is turn-based:
+   - **Strike** is a quick hit that's always ready.
+   - **Special** is your bug's big move. It recharges over 3 turns.
+   - **Guard** halves Strikes and **Perfect Guards** Specials: it blocks most of the hit and counters.
+   - Enemies **wind up** before a Special. Guard to block it, or hit it with your own Special to interrupt it.
+   - Trading blows fills your **Focus** bar. When it's full, Special becomes an **Ultimate**.
+   - After you attack, a ring closes in. Tap again when it turns gold for a **Perfect**: more damage, more crits and extra Focus. You can turn the ring off in Settings.
+   - From turn 12 the arena shrinks, so fights stay short. Each fight has a difficulty label (Easy / Even / Tough / Boss), and the ? button opens a "How to fight" guide.
 3. Type loop: **Venom › Swarm › Armor › Venom**. Each type deals 1.2× to the next and 0.85× back.
 4. Wins give XP, amber and eggs. Level up, spend talent points and evolve your bugs.
 
@@ -80,10 +87,28 @@ The smoke test plays every mode on a phone. It also covers:
 - corrupt saves
 - keyboard-only and controller-only play at 1920×1080
 - iPad layout
+- loading a GLB model through `models/manifest.json`
+- building and animating all 81 species pairings, to catch hybrid crashes
 
-CI runs it on Chromium, WebKit (Safari's engine) and Firefox.
+CI runs it on Chromium, WebKit (Safari's engine) and Firefox. The game is served over local http, the way real players load it. Browsers without WebGL skip the 3D-only steps.
 
 The tests cover type math, XP and evolution, talents, splicing, battle termination and fight length, daily seed stability, egg rarity, and that trade codes round-trip and reject tampered or forged values.
+
+## Custom 3D models (Meshy)
+
+You can replace any species' built-in procedural model with your own GLB, for example one generated in Meshy AI. [`docs/MESHY_PROMPTS.md`](docs/MESHY_PROMPTS.md) has:
+- recommended Meshy settings and a house-style prompt
+- a negative prompt
+- 27 ready-to-use prompts, one per species and evolution stage
+
+To add models:
+1. Put each GLB in `models/` and list it in `models/manifest.json`, e.g. `{ "scorpion-0": { "file": "scorpion-0.glb" } }`.
+2. The game sizes the model, stands it on the floor, and turns it to face its opponent automatically. `yaw`, `scale` and `lift` in the manifest fine-tune that.
+
+What to expect:
+- Imported models are used in battles, on cards, on turntables and in portraits.
+- Missing models, failed loads and hybrids fall back to the procedural bugs.
+- Imported models are static meshes, so their legs don't walk. Meshy can't rig insects.
 
 ## Roadmap (not built yet)
 
