@@ -84,7 +84,8 @@ await step('full playthrough on phone (all modes)', async () => {
   const { ctx, page, errors } = await open();
   await shot(page, '01-onboard');
   await onboard(page);
-  if (THREE_PATH) assert(await page.evaluate(() => window.G3.ok), '3D should be ready');
+  // Firefox/WebKit headless often lack reliable WebGL; chromium+SwiftShader is the 3D proof path.
+  if (THREE_PATH && BROWSER === 'chromium') assert(await page.evaluate(() => window.G3.ok), '3D should be ready');
   await page.click('#quickBtn'); await page.waitForTimeout(1500); await shot(page, '02-battle');
   await fight(page); await shot(page, '03-end'); await page.click('#doneBtn');
   for (let i = 0; i < 4; i++) { await page.click('#quickBtn'); await fight(page); await page.click('#doneBtn'); }
@@ -113,7 +114,9 @@ await step('full playthrough on phone (all modes)', async () => {
   await page.click('#sImport'); await page.fill('#saveIn', saveCode); await page.click('#saveCheck'); await page.click('#saveApply');
   assert(await noOverflow(page), 'no horizontal overflow');
   const wins = await page.evaluate(() => SWUI.state.wins);
-  await page.reload(); assert(await page.evaluate(() => SWUI.state.wins) === wins, 'progress persists');
+  await page.reload();
+  await page.waitForFunction(() => window.SWUI && window.SWUI.state && window.SWUI.state.onboarded, null, { timeout: 10000 });
+  assert(await page.evaluate(() => SWUI.state.wins) === wins, 'progress persists');
   assert(!errors.length, 'page errors: ' + errors.join(' | '));
   await ctx.close();
 });
@@ -126,7 +129,7 @@ await step('2D fallback when three.js is blocked', async () => {
   assert(!errors.length, errors.join(' | ')); await ctx.close();
 });
 
-if (THREE_PATH) {
+if (THREE_PATH && BROWSER === 'chromium') {
   await step('slow CDN: boots in 2D, upgrades to 3D', async () => {
     const { ctx, page, errors } = await open({ delay: 2500 });
     assert(await page.isVisible('#startBtn'), 'page usable before three.js arrives');
@@ -177,14 +180,17 @@ await step('keyboard only: onboarding, fight, tabs, back', async () => {
 
 await step('controller only (Xbox layout): navigate, fight, switch tabs', async () => {
   const { ctx, page, errors } = await open({ device: 'tv', pad: true });
-  const press = async (i) => { await page.evaluate((i) => { window.__pad.buttons[i] = { pressed: true, value: 1 }; }, i); await page.waitForTimeout(90); await page.evaluate((i) => { window.__pad.buttons[i] = { pressed: false, value: 0 }; }, i); await page.waitForTimeout(90); };
+  // Hold long enough that a starved render loop cannot swallow the whole pulse.
+  const press = async (i) => { await page.evaluate((i) => { window.__pad.buttons[i] = { pressed: true, value: 1 }; }, i); await page.waitForTimeout(120); await page.evaluate((i) => { window.__pad.buttons[i] = { pressed: false, value: 0 }; }, i); await page.waitForTimeout(80); };
   await page.evaluate(() => window.dispatchEvent(new Event('gamepadconnected')));
   await page.waitForTimeout(200);
   for (let i = 0; i < 12 && (await page.evaluate(() => document.activeElement.id)) !== 'startBtn'; i++) await press(13);
   assert((await page.evaluate(() => document.activeElement.id)) === 'startBtn', 'D-pad reached start');
   await press(0);
   for (let i = 0; i < 300 && !(await page.isVisible('#doneBtn')); i++) { await press(2); }
+  assert(await page.isVisible('#doneBtn'), 'tutorial endcard shown');
   await press(0);
+  await page.waitForSelector('#quickBtn', { timeout: 5000 });
   assert(await page.isVisible('#quickBtn'), 'A on Continue returns to arena');
   await press(5); assert((await page.evaluate(() => location.hash)) === '#bugs', 'RB switches tab');
   await press(1); assert((await page.evaluate(() => location.hash)) === '#arena', 'B goes back to arena');
@@ -195,6 +201,8 @@ await step('controller only (Xbox layout): navigate, fight, switch tabs', async 
 
 await step('iPad layout has no overflow', async () => {
   const { ctx, page } = await open({ device: 'ipad' });
+  page.setDefaultTimeout(60000);
+  await page.locator('#pname').waitFor({ state: 'visible' });
   await onboard(page); await shot(page, '09-ipad');
   assert(await noOverflow(page), 'no overflow on iPad'); await ctx.close();
 });

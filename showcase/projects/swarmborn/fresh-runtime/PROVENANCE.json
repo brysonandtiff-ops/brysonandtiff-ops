@@ -1,0 +1,7 @@
+{
+  "kind": "FRESH_RUNTIME_CAPTURE",
+  "captured_at_utc": "2026-12-09T07:34:53.145310+00:00",
+  "source": "games/insect-arena in brysonandtiff-ops (mirror); canonical product repo is brysonandtiff-ops/SWARMBORN",
+  "source_sha": "d0f65645075458774891d6da8549b7c041b09e2f",
+  "tool": "Playwright Chromium phone viewport 412x915"
+}

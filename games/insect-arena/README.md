@@ -81,7 +81,7 @@ The smoke test plays every mode on a phone. It also covers:
 - keyboard-only and controller-only play at 1920×1080
 - iPad layout
 
-CI runs it on Chromium, WebKit (Safari's engine) and Firefox.
+CI runs it on Chromium, WebKit (Safari's engine) and Firefox (`ubuntu-24.04`, Playwright 1.49). Chromium is the 3D/WebGL proof path; other browsers cover 2D + input.
 
 The tests cover type math, XP and evolution, talents, splicing, battle termination and fight length, daily seed stability, egg rarity, and that trade codes round-trip and reject tampered or forged values.
 
@@ -91,3 +91,7 @@ The tests cover type math, XP and evolution, talents, splicing, battle terminati
 - Expansion packs: Jungle, Tide Pools (sea creatures), Reptile Realm
 - Sound and haptics
 - Port to Godot as its own repo if it grows past a web prototype
+
+## Canonical repository
+
+Product work for SWARMBORN lives in [https://github.com/brysonandtiff-ops/SWARMBORN](https://github.com/brysonandtiff-ops/SWARMBORN). This folder is a profile-repo mirror for demos and CI smoke.
