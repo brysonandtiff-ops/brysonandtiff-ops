@@ -18,7 +18,8 @@ jobs:
           node-version: 22
       - run: node test.mjs
   browsers:
-    runs-on: ubuntu-latest
+    # Pin 24.04: ubuntu-latest (resolute) lacks libicu74 that Playwright 1.49 webkit deps need.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -38,4 +39,4 @@ jobs:
         if: always()
         with:
           name: screenshots-${{ matrix.browser }}
-          path: shots
+          path: games/insect-arena/shots

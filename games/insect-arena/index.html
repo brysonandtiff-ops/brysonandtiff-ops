@@ -2199,11 +2199,13 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('pointerdown', (e) => { if (e.pointerType !== '') setKbd(false); }, true);
 
 const Pad = (() => {
-  let raf = 0, prev = [], rep = { dir: null, t: 0 };
+  // setInterval (not rAF): 3D/SwiftShader frames can exceed a short button pulse and
+  // starve requestAnimationFrame, which dropped A/B edges on the endcard in CI.
+  let timer = 0, prev = [], rep = { dir: null, t: 0 };
   const down = (gp, i) => !!(gp.buttons[i] && (gp.buttons[i].pressed || gp.buttons[i].value > 0.5));
   function poll() {
-    raf = 0;
-    const pads = navigator.getGamepads ? Array.prototype.filter.call(navigator.getGamepads(), Boolean) : [];
+    let pads = [];
+    try { pads = navigator.getGamepads ? Array.prototype.filter.call(navigator.getGamepads() || [], Boolean) : []; } catch (e) { return; }
     if (!pads.length) return;
     const gp = pads[0], now = performance.now();
     const edge = []; for (let i = 0; i < 17; i++) { const d = down(gp, i); edge[i] = d && !prev[i]; prev[i] = d; }
@@ -2213,14 +2215,26 @@ const Pad = (() => {
       if (dir !== rep.dir) { rep = { dir, t: now + 380 }; setKbd(true); Nav.move(dir); }
       else if (now >= rep.t) { rep.t = now + 140; Nav.move(dir); }
     } else rep.dir = null;
-    if (edge[0]) { setKbd(true); const el = document.activeElement; if (el && el !== document.body && Nav.items().indexOf(el) >= 0) { if (el.tagName === 'BUTTON') el.click(); else el.focus(); } else Nav.focusFirst(); }
-    if (edge[1]) goBack();
-    if (BT) { if (edge[2]) battleKey('strike'); if (edge[3]) battleKey('special'); if (edge[5]) battleKey('guard'); }
-    else { if (edge[4]) tabStep(-1); if (edge[5]) tabStep(1); }
-    if (edge[9] && !BT) { if (document.querySelector('.sheet')) closeSheet(); else if (S.onboarded) openSettings(); }
-    raf = requestAnimationFrame(poll);
+    try {
+      if (edge[0]) {
+        setKbd(true);
+        const cv = $('#cover');
+        if (BT && cv && !cv.hidden) {
+          const d = $('#doneBtn') || $('#coverGo') || $('#againBtn');
+          if (d) { d.click(); return; }
+        }
+        const el = document.activeElement;
+        if (el && el !== document.body && Nav.items().indexOf(el) >= 0) {
+          if (el.tagName === 'BUTTON') el.click(); else el.focus();
+        } else Nav.focusFirst();
+      }
+      if (edge[1]) goBack();
+      if (BT) { if (edge[2]) battleKey('strike'); if (edge[3]) battleKey('special'); if (edge[5]) battleKey('guard'); }
+      else { if (edge[4]) tabStep(-1); if (edge[5]) tabStep(1); }
+      if (edge[9] && !BT) { if (document.querySelector('.sheet')) closeSheet(); else if (S.onboarded) openSettings(); }
+    } catch (e) { /* keep polling even if a click handler throws */ }
   }
-  const start = () => { if (!raf) raf = requestAnimationFrame(poll); };
+  const start = () => { if (!timer) timer = setInterval(poll, 16); };
   return { start };
 })();
 // Xbox Edge: turn off the mouse-cursor emulation so the controller drives focus.
