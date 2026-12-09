@@ -1,6 +1,6 @@
 # Visual Audit Board
 
-Generated: `2026-11-24T11:18:11.730063+00:00`
+Generated: `2026-12-09T07:34:53.145310+00:00`
 
 | Project | Category | Branch | HEAD | Commit date | Proof | Photos | Videos | Folder |
 |---|---|---|---|---|---|---:|---:|---|
@@ -28,16 +28,20 @@ Generated: `2026-11-24T11:18:11.730063+00:00`
 | [OCEANIS](projects/oceanis/) | game | `main` | `2d7a859` | 2026-11-23 | `HAS_PHOTOS_ONLY` | 3 | 0 | [projects/oceanis](projects/oceanis/) |
 | [VENOMWARD](projects/venomward/) | game | `sire/build-venomward` | `4ec5124` | 2026-11-24 | `HAS_PHOTOS_AND_VIDEOS` | 4 | 1 | [projects/venomward](projects/venomward/) |
 | [DOOMBOAT: Last Rights](projects/doomboat-last-rights/) | game | `main` | `6251707` | 2026-11-24 | `HAS_PHOTOS_AND_VIDEOS` | 1 | 1 | [projects/doomboat-last-rights](projects/doomboat-last-rights/) |
+| [SWARMBORN](projects/swarmborn/) | game | `cursor/profile-showcase-audit-8932` | `d0f6564` | 2026-12-09 | `HAS_PHOTOS_ONLY` | 2 | 0 | [projects/swarmborn](projects/swarmborn/) |
+| [AETHERFALL: Realms Collide](projects/aetherfall-realms-collide/) | game | `unknown-in-this-checkout` | `UNKNOWN` |  | `NO_VISUAL_PROOF` | 0 | 0 | [projects/aetherfall-realms-collide](projects/aetherfall-realms-collide/) |
 
 ## Priority gaps (no visual proof on this checkout)
 
-- **Aethelgard Unity** (`aethelgard-unity`) — docs-only Unity port plan; no UI to capture yet.
+- **Aethelgard Unity** — docs-only Unity port plan; no UI to capture yet.
+- **AETHERFALL: Realms Collide** — pre-production / not playable yet; no UI shots in this pack.
 
-## Honest caveats (photos present, not full gameplay proof)
+## Honest caveats
 
-- **OCEANIS** — design home + SIRE blueprints only; no playable Godot UI on `main` yet.
-- **VENOMWARD / DOOMBOAT** — real Godot 4.7.2 window captures + receipts; **not** phone/release certified.
-- Fresh Playwright captures are audit-useful runtime shots, not LAW phone acceptance.
+- **OCEANIS** — design/blueprint visuals only (no Godot gameplay UI on `main`).
+- **VENOMWARD / DOOMBOAT** — Godot 4.7.2 window captures + receipts; not phone/release certified.
+- **SWARMBORN** — captured from profile-repo `games/insect-arena` mirror; prefer the dedicated `SWARMBORN` repo for product work.
+- Fresh Playwright captures are audit-useful, not LAW phone acceptance.
 
 ## Video coverage note
 

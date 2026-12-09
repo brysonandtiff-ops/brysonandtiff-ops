@@ -91,3 +91,7 @@ The tests cover type math, XP and evolution, talents, splicing, battle terminati
 - Expansion packs: Jungle, Tide Pools (sea creatures), Reptile Realm
 - Sound and haptics
 - Port to Godot as its own repo if it grows past a web prototype
+
+## Canonical repository
+
+Product work for SWARMBORN lives in [https://github.com/brysonandtiff-ops/SWARMBORN](https://github.com/brysonandtiff-ops/SWARMBORN). This folder is a profile-repo mirror for demos and CI smoke.

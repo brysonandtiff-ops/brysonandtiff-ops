@@ -15,17 +15,24 @@ Read this file in **FIND** before mutating.
 
 ## Product (plain language)
 
-**brysonandtiff-ops** is a **thin organisation meta repository**: a public index of Bryson’s software, systems, and game-development work. It is **not** an application codebase. Product work belongs in the linked product repos (Vishvakarma.OS, PerthSaver, iCrystal.OS, PRISMAFLOW, Aetheria, Midnight, S.I.R.E., and others).
+**brysonandtiff-ops** is a **thin organisation meta repository**: a public index of Bryson’s software, systems, and game-development work, plus a curated **`showcase/`** visual audit pack. It is **not** the canonical home for product apps. Product work belongs in the linked product repos (Vishvakarma.OS, DentalStudio.OS, PerthSaver, iCrystal.OS, PRISMAFLOW, Aetheria, SWARMBORN, AETHERFALL, Midnight, S.I.R.E., and others).
+
+Allowed local content in this repo:
+
+- profile `README.md` / docs index
+- `showcase/` visual audit media (copied evidence + labeled fresh captures)
+- `games/insect-arena/` as a **mirror** of SWARMBORN for quick profile demos — canonical product work stays in [`SWARMBORN`](https://github.com/brysonandtiff-ops/SWARMBORN)
 
 ---
 
 ## Completion north star
 
 1. `README.md` stays an accurate, current index of public work — no stale “selected” links that misrepresent status.
-2. No parallel app trees or product source land here by accident.
+2. Do not grow accidental monorepo product trees here; keep SWARMBORN canonical in its own repo.
 3. Engineering-approach wording stays evidence-honest (historical build ≠ current proof).
 4. Cross-links to product repos remain the path for real build/test/release work.
-5. Never invent **GREEN** for products from this meta repo alone.
+5. `showcase/` stays SHA-honest: gaps are `NO_VISUAL_PROOF`, never invented GREEN.
+6. Never invent **GREEN** for products from this meta repo alone.
 
 ---
 
@@ -49,10 +56,11 @@ Merge of meta edits still follows owner preference; **product** merge/release re
 ## Ordered next steps
 
 1. Keep the selected-public-work list aligned with real GitHub repos and honest one-line descriptions.
-2. Point agents and humans to product repos for implementation — do not grow this into a monorepo.
-3. When a product’s public status changes (name, URL, retirement), update the index in the same mission.
-4. Leave completion plans and evidence inside each product’s own `docs/SIRE_COMPLETION_AND_BUILD_LAWS.md`.
-5. Owner phone path for any org-level publication that claims product readiness.
+2. Keep `showcase/AUDIT.md` refreshed when major product HEADs move; rebuild with `tools/build_profile_showcase.py` when needed.
+3. Point agents and humans to product repos for implementation — do not grow this into a monorepo.
+4. When a product’s public status changes (name, URL, retirement), update the index + showcase entry in the same mission.
+5. Leave completion plans and evidence inside each product’s own docs; this repo only indexes and audits.
+6. Owner phone path for any org-level publication that claims product readiness.
 
 ---
 

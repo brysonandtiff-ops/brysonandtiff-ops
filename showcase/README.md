@@ -2,12 +2,12 @@
 
 Curated folder of **latest-checkout UI photos and verified videos** across Bryson's public software and game repos, for audit and portfolio review.
 
-- Built (UTC): `2026-11-24T11:18:11.730063+00:00`
-- Projects indexed: **24**
-- With photos: **23**
+- Built (UTC): `2026-12-09T07:34:53.145310+00:00`
+- Projects indexed: **26**
+- With photos: **24**
 - With videos: **8**
-- No visual proof yet: **1**
-- Total photos copied: **112**
+- No visual proof yet: **2**
+- Total photos copied: **114**
 - Total videos copied: **11**
 
 ## How to use
@@ -50,3 +50,5 @@ Curated folder of **latest-checkout UI photos and verified videos** across Bryso
 - **[OCEANIS](projects/oceanis/)** — `HAS_PHOTOS_ONLY` — `2d7a859` on `main` — 3 photos / 0 videos
 - **[VENOMWARD](projects/venomward/)** — `HAS_PHOTOS_AND_VIDEOS` — `4ec5124` on `sire/build-venomward` — 4 photos / 1 videos
 - **[DOOMBOAT: Last Rights](projects/doomboat-last-rights/)** — `HAS_PHOTOS_AND_VIDEOS` — `6251707` on `main` — 1 photos / 1 videos
+- **[SWARMBORN](projects/swarmborn/)** — `HAS_PHOTOS_ONLY` — `d0f6564` on `cursor/profile-showcase-audit-8932` — 2 photos / 0 videos
+- **[AETHERFALL: Realms Collide](projects/aetherfall-realms-collide/)** — `NO_VISUAL_PROOF` — `UNKNOWN` on `unknown-in-this-checkout` — 0 photos / 0 videos

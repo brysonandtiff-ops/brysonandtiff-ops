@@ -1,6 +1,6 @@
 {
   "title": "Bryson \u2014 Git Profile Software Showcase & Visual Audit",
-  "built_at_utc": "2026-11-24T11:18:11.730063+00:00",
+  "built_at_utc": "2026-12-09T07:34:53.145310+00:00",
   "rules": [
     "Media is copied from existing repo evidence only \u2014 nothing invented.",
     "Each file records source path, source HEAD SHA, and content SHA-256.",
@@ -8,11 +8,11 @@
     "Committed historical proof is not automatic certification of current live deploy."
   ],
   "counts": {
-    "projects": 24,
-    "with_photos": 23,
+    "projects": 26,
+    "with_photos": 24,
     "with_videos": 8,
-    "no_visual_proof": 1,
-    "total_photos": 112,
+    "no_visual_proof": 2,
+    "total_photos": 114,
     "total_videos": 11
   },
   "projects": [
@@ -1673,6 +1673,66 @@
         }
       ],
       "folder": "projects/doomboat-last-rights"
+    },
+    {
+      "repo": "brysonandtiff-ops (games/insect-arena) / SWARMBORN",
+      "name": "SWARMBORN",
+      "slug": "swarmborn",
+      "category": "game",
+      "summary": "Phone-first insect arena browser game (canonical repo SWARMBORN; mirrored here under games/insect-arena).",
+      "github": "https://github.com/brysonandtiff-ops/SWARMBORN",
+      "branch": "cursor/profile-showcase-audit-8932",
+      "sha": "d0f65645075458774891d6da8549b7c041b09e2f",
+      "sha_short": "d0f6564",
+      "commit_date": "2026-12-09T07:23:31+00:00",
+      "commit_subject": "Fill showcase visual gaps for VENOMWARD, DOOMBOAT, OCEANIS, PerthSaver",
+      "proof_status": "HAS_PHOTOS_ONLY",
+      "photo_count": 2,
+      "video_count": 0,
+      "photos": [
+        {
+          "status": "COPIED",
+          "kind": "fresh_photo",
+          "source_rel": "fresh-runtime/01-boot.png",
+          "showcase_rel": "projects/swarmborn/fresh-runtime/01-boot.png",
+          "bytes": 280800,
+          "sha256": "09cf53765dbaa189969d87ef7d54107094c85cf85699538b5c62d2980422b4b9",
+          "ext": ".png",
+          "provenance": "FRESH_RUNTIME_CAPTURE"
+        },
+        {
+          "status": "COPIED",
+          "kind": "fresh_photo",
+          "source_rel": "fresh-runtime/02-after-cta.png",
+          "showcase_rel": "projects/swarmborn/fresh-runtime/02-after-cta.png",
+          "bytes": 364296,
+          "sha256": "ef92353bf520789f37deb3bf92f8cc89763e127560872dc500ffaf8558c875ec",
+          "ext": ".png",
+          "provenance": "FRESH_RUNTIME_CAPTURE"
+        }
+      ],
+      "videos": [],
+      "folder": "projects/swarmborn"
+    },
+    {
+      "repo": "AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+      "name": "AETHERFALL: Realms Collide",
+      "slug": "aetherfall-realms-collide",
+      "category": "game",
+      "summary": "Godot 4.7 + Blender pre-production prototype. Not playable yet \u2014 foundation/canon/pipeline only.",
+      "github": "https://github.com/brysonandtiff-ops/AETHERFALL---REALMS-COLLIDE---HORIZEN-GAME-ENGINE-PROTOTYPE",
+      "branch": "unknown-in-this-checkout",
+      "sha": "UNKNOWN",
+      "sha_short": "UNKNOWN",
+      "commit_date": "",
+      "commit_subject": "",
+      "proof_status": "NO_VISUAL_PROOF",
+      "photo_count": 0,
+      "video_count": 0,
+      "photos": [],
+      "videos": [],
+      "folder": "projects/aetherfall-realms-collide",
+      "notes": "Not present as a full checkout in this studio pack; linked from profile README only."
     }
   ],
   "fresh_runtime": {
